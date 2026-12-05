@@ -38,13 +38,13 @@ for (const ref of localRefs('index.html')) {
 console.log('  index.html: alle lokalen Verweise vorhanden');
 
 console.log('Pruefung 3: Alle lokalen Verweise der App-Seiten loesen sich auf');
-for (const page of ['public/app.html', 'public/testphase.html']) {
+for (const page of ['public/app.html', 'public/testphase.html', 'public/ki-intake-demo.html']) {
   for (const ref of localRefs(page)) {
     const target = path.join('public', ref).replace(/^\//, '');
     assert.equal(exists(target), true, `${page} verweist auf fehlende Datei: ${ref}`);
   }
 }
-console.log('  public/app.html und public/testphase.html: alle lokalen Verweise vorhanden');
+console.log('  public/app.html, public/testphase.html und public/ki-intake-demo.html: alle lokalen Verweise vorhanden');
 
 console.log('Pruefung 4: Rechtliche Pflichtseiten und Domain');
 assert.equal(exists('datenschutz.html'), true);
