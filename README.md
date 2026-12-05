@@ -8,7 +8,7 @@
 
 | Datei/Pfad | Zweck |
 | --- | --- |
-| `index.html` | DAEDALUS-Landingpage („Zeig es einmal“); Vorgängerversionen liegen in `archive/` |
+| `index.html` | DAEDALUS-Landingpage („Zeig es einmal“) mit Übersicht aller Produkte und ehrlichem Status; Vorgängerversionen liegen in `archive/` |
 | `public/app.js` | Lokales Lead-Tracking-Tool (Normalisierung, Filter, Risiko-Bewertung, CSV-Export, Follow-up-Entwürfe) |
 | `tests/app.test.js` | Node-Tests für das Lead-Tracking (`node tests/app.test.js`) |
 | `tests/site.test.js` | Reproduzierbarer Build-Test: prüft Deployment-Eindeutigkeit, alle lokalen Verweise, Pflichtseiten und `noindex` (`node tests/site.test.js`) |
