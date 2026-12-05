@@ -19,7 +19,7 @@ Die statische, zusammengeführte Startseite ist auf dem GitHub-Branch `main` in 
 3. Unter **Settings → Builds / Git** kontrollieren, ob `misterficker33/entrotopia-site` verbunden ist und `main` als Produktionsbranch eingestellt ist.
 4. Falls bereits verbunden: **Deployments** auf aktuellen erfolgreichen Build prüfen. Falls nicht verbunden, Git-Integration einrichten oder die neue statische `index.html` über Cloudflare Pages als statische Website deployen.
 5. Für die statische `index.html` braucht es keinen Build: Build Command leer, Ausgabeordner `.`, sofern Cloudflare danach fragt. Bestehende projektspezifische Einstellungen vor dem Ändern prüfen.
-6. Produktions-URL aufrufen und sicherstellen, dass ENTROTOPIA Labs **und** das Handwerker-Anfragen-Set sichtbar sind.
+6. Produktions-URL aufrufen und sicherstellen, dass die DAEDALUS-Landingpage (**ENTROTOPIA DAEDALUS · Zeig es einmal**) sichtbar ist.
 7. Die öffentliche Seite bleibt vorerst auf `noindex,nofollow` und ohne Shop. Vor aktivem Vermarkten Impressum, Datenschutz und Krankengeld-Folgen prüfen.
 
 ## Spätere volle Plattform mit Admin + D1
