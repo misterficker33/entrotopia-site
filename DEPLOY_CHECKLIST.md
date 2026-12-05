@@ -13,9 +13,8 @@ veröffentlicht nichts – Cloudflare Pages muss manuell verbunden sein (siehe `
 
 ## Offen – nur du kannst das liefern
 
-- [ ] **Impressum vervollständigen** (`impressum.html`): echte Straße/Hausnummer, PLZ, Ort
-      von Mika Helmstetter eintragen und den TODO-Hinweis entfernen. Ohne vollständige
-      Adresse ist das Impressum unwirksam.
+- [x] **Impressum vervollständigt** (`impressum.html`): Mika Helmstetter, Im Büchert 7/1,
+      75015 Bretten – TODO-Hinweis entfernt
 - [ ] Empfang von `kontakt@entrotopia.de` testen (E-Mail-Postfach einrichten + Probe senden)
 - [ ] Cloudflare Pages mit `misterficker33/entrotopia-site` verbinden: Branch `main`,
       Build-Befehl leer, Ausgabeordner `.`; danach Deployments auf erfolgreichen Build prüfen
