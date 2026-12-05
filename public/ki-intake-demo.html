@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Demo des KI-Intake-Prototyps: simulierte, clientseitige Gesprächsführung. Kein echtes Modell, keine Datenübertragung.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>KI-Intake Demo · ENTROTOPIA</title>
+  <style>
+    :root{color-scheme:dark;--ink:#07090f;--panel:#10141d;--line:#293142;--text:#f4f3ed;--muted:#a8afbe;--acid:#c9ff5b;--warn:#ffc56f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--text);line-height:1.6}
+    .wrap{width:min(760px,calc(100% - 40px));margin:auto;padding:48px 0 64px}
+    a{color:var(--acid)}h1{letter-spacing:-.03em}
+    .eyebrow{color:var(--acid);font-size:12px;font-weight:900;letter-spacing:.16em}
+    .note{border-left:3px solid var(--warn);background:#17150f;color:#ffdaa0;padding:12px 15px;border-radius:0 8px 8px 0;font-size:14px;margin:18px 0}
+    .chat{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:18px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:85%;padding:10px 13px;border-radius:12px;font-size:14px}
+    .bot{align-self:flex-start;background:#1a2130;color:var(--text)}
+    .user{align-self:flex-end;background:var(--acid);color:#11160a;font-weight:600}
+    .sim{align-self:flex-start;font-size:11px;color:var(--warn)}
+    form{display:flex;gap:8px;margin-top:12px}
+    input{flex:1;background:#0c0f16;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit}
+    button{background:var(--acid);border:0;border-radius:10px;padding:12px 16px;font-weight:800;color:#11160a;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">DEMO · SIMULATION</span>
+    <h1>KI-Intake-Prototyp – Demo</h1>
+    <p class="muted">Clientseitige Vorschau des lokalen Prototyps. <b>Kein echtes Sprachmodell</b>: Antworten sind fest hinterlegte Demo-Texte. Es werden keine Daten erfasst oder versendet.</p>
+    <div class="note">⚠ Im echten Prototyp werden riskante Anliegen (Preis-/Vertragszusage, Beschwerden, rechtliche/medizinische/finanzielle Beratung, Datenschutzwünsche) verpflichtend an einen Menschen übergeben. Diese Demo bildet das vereinfacht ab.</div>
+    <div class="chat" id="chat"><div class="msg bot">Hallo! Ich bin der KI-Assistent (Demo). Worum geht es in deinem Anliegen?</div><div class="sim">— Simulation, kein echtes KI-Ergebnis —</div></div>
+    <form id="form"><input id="in" maxlength="500" placeholder="Anliegen beschreiben …" autocomplete="off"><button type="submit">Senden</button></form>
+    <p class="muted" style="margin-top:18px"><a href="/">← Zurück zur Startseite</a> · <a href="mailto:kontakt@entrotopia.de">kontakt@entrotopia.de</a></p>
+  </main>
+  <script>
+    const chat=document.querySelector('#chat'),form=document.querySelector('#form'),inEl=document.querySelector('#in');
+    const REPLIES=[[/preis|kosten|vertrag/i,'Verstanden. Zu Preis- und Vertragsangelegenheiten übergebe ich an einen Menschen – das klären wir nicht automatisiert.'],[/beschwerde|ärger|problem/i,'Das tut mir leid. Beschwerden werden immer einem Menschen vorgelegt.'],[/recht|steuer|medizin|arzt|finanz/i,'Dazu darf ich nicht beraten – bitte wende dich an eine qualifizierte Stelle. Ich übergebe das Anliegen.'],[/datenschutz|lösch/i,'Dein Datenschutzwunsch wird dokumentiert und an den Verantwortlichen übergeben.'],[/danke|fertig|ok/i,'Gern geschehen. Zusammenfassung: Anliegen erfasst, nächste Schritte mit Mensch abstimmen.']];
+    const FALLBACK='Danke, ich habe dein Anliegen notiert (Demo). Im echten Prototyp fasse ich es zusammen und kläre, ob eine Übergabe an einen Menschen nötig ist.';
+    function add(cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+    form.addEventListener('submit',e=>{e.preventDefault();const t=inEl.value.trim();if(!t)return;add('user',t);inEl.value='';const hit=REPLIES.find(([re])=>re.test(t));setTimeout(()=>{add('bot',hit?hit[1]:FALLBACK);const s=document.createElement('div');s.className='sim';s.textContent='— Simulation, kein echtes KI-Ergebnis —';chat.appendChild(s);chat.scrollTop=chat.scrollHeight;},350);});
+  </script>
+</body>
+</html>
